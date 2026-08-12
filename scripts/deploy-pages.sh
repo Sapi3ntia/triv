@@ -19,6 +19,17 @@ fi
 REPO_NAME=$(basename -s .git "$REPO_URL")
 USER_NAME=$(printf '%s' "$REPO_URL" | sed -E 's#.*github.com[:/]+([^/]+)/.*#\1#')
 
+# Author the deploy commit as whoever this repo is configured for. Hardcoding a
+# name here once attributed every deploy to an unrelated GitHub account: the
+# legacy `<name>@users.noreply.github.com` form resolves to whoever holds that
+# username, which is not necessarily you.
+COMMIT_NAME=$(git config user.name || true)
+COMMIT_EMAIL=$(git config user.email || true)
+if [ -z "${COMMIT_NAME:-}" ] || [ -z "${COMMIT_EMAIL:-}" ]; then
+	echo "✗ no git identity — set user.name and user.email for this repo first" >&2
+	exit 1
+fi
+
 echo "▶ building with BASE_PATH=/$REPO_NAME"
 BASE_PATH="/$REPO_NAME" npm run build
 cp build/index.html build/404.html   # SPA deep-link fallback
@@ -32,7 +43,7 @@ cp -r build/. "$tmp/"
 	git init -q
 	git checkout -q -b gh-pages
 	git add -A
-	git -c user.name="bliss" -c user.email="193358576+Sapi3ntia@users.noreply.github.com" \
+	git -c user.name="$COMMIT_NAME" -c user.email="$COMMIT_EMAIL" \
 		commit -qm "deploy $(date -u +%FT%TZ)"
 	git push -qf "$REPO_URL" gh-pages
 )
