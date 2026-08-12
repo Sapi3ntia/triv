@@ -1,4 +1,4 @@
-# World Atlas — geography explore + quiz engine
+# World Atlas — geography explore + quiz engine/ still dont know rly
 
 An interactive, map-based general-knowledge app. It's built as a **data-driven engine**,
 not a set of one-off screens: every category (rivers, mountains, capitals, …) is described
