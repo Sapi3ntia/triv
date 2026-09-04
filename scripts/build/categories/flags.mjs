@@ -1,37 +1,238 @@
 // Flags content pack — the first NON-GEO category (geometry: 'none').
 // Proves the engine doesn't assume a map: no geometry, an `image` attribute.
 // Flag images come from flagcdn.com (free, no key) keyed by ISO 3166-1 alpha-2.
+//
+// Roster = the 193 UN member states + Vatican City (a UN observer). That line is
+// drawn deliberately: it's a single objective criterion, so partially-recognised
+// states aren't included or excluded case by case. Continents use the six-way
+// model the `continents` palette in src/lib/config/tokens.js already defines.
+// Capitals are the seat-of-government / official capital; where a country names
+// more than one, the constitutional capital wins (Bolivia → Sucre, South Africa
+// → Pretoria), matching the Capitals category.
 
+// [alpha-2, name, capital, continent]
 const C = [
+	// ── Africa ────────────────────────────────────────────────────────────
+	['dz', 'Algeria', 'Algiers', 'Africa'],
+	['ao', 'Angola', 'Luanda', 'Africa'],
+	['bj', 'Benin', 'Porto-Novo', 'Africa'],
+	['bw', 'Botswana', 'Gaborone', 'Africa'],
+	['bf', 'Burkina Faso', 'Ouagadougou', 'Africa'],
+	['bi', 'Burundi', 'Gitega', 'Africa'],
+	['cv', 'Cabo Verde', 'Praia', 'Africa'],
+	['cm', 'Cameroon', 'Yaoundé', 'Africa'],
+	['cf', 'Central African Republic', 'Bangui', 'Africa'],
+	['td', 'Chad', 'N\'Djamena', 'Africa'],
+	['km', 'Comoros', 'Moroni', 'Africa'],
+	['cg', 'Republic of the Congo', 'Brazzaville', 'Africa'],
+	['cd', 'DR Congo', 'Kinshasa', 'Africa'],
+	['ci', 'Côte d\'Ivoire', 'Yamoussoukro', 'Africa'],
+	['dj', 'Djibouti', 'Djibouti', 'Africa'],
 	['eg', 'Egypt', 'Cairo', 'Africa'],
-	['za', 'South Africa', 'Pretoria', 'Africa'],
-	['ng', 'Nigeria', 'Abuja', 'Africa'],
+	['gq', 'Equatorial Guinea', 'Malabo', 'Africa'],
+	['er', 'Eritrea', 'Asmara', 'Africa'],
+	['sz', 'Eswatini', 'Mbabane', 'Africa'],
+	['et', 'Ethiopia', 'Addis Ababa', 'Africa'],
+	['ga', 'Gabon', 'Libreville', 'Africa'],
+	['gm', 'Gambia', 'Banjul', 'Africa'],
+	['gh', 'Ghana', 'Accra', 'Africa'],
+	['gn', 'Guinea', 'Conakry', 'Africa'],
+	['gw', 'Guinea-Bissau', 'Bissau', 'Africa'],
 	['ke', 'Kenya', 'Nairobi', 'Africa'],
-	['jp', 'Japan', 'Tokyo', 'Asia'],
+	['ls', 'Lesotho', 'Maseru', 'Africa'],
+	['lr', 'Liberia', 'Monrovia', 'Africa'],
+	['ly', 'Libya', 'Tripoli', 'Africa'],
+	['mg', 'Madagascar', 'Antananarivo', 'Africa'],
+	['mw', 'Malawi', 'Lilongwe', 'Africa'],
+	['ml', 'Mali', 'Bamako', 'Africa'],
+	['mr', 'Mauritania', 'Nouakchott', 'Africa'],
+	['mu', 'Mauritius', 'Port Louis', 'Africa'],
+	['ma', 'Morocco', 'Rabat', 'Africa'],
+	['mz', 'Mozambique', 'Maputo', 'Africa'],
+	['na', 'Namibia', 'Windhoek', 'Africa'],
+	['ne', 'Niger', 'Niamey', 'Africa'],
+	['ng', 'Nigeria', 'Abuja', 'Africa'],
+	['rw', 'Rwanda', 'Kigali', 'Africa'],
+	['st', 'São Tomé and Príncipe', 'São Tomé', 'Africa'],
+	['sn', 'Senegal', 'Dakar', 'Africa'],
+	['sc', 'Seychelles', 'Victoria', 'Africa'],
+	['sl', 'Sierra Leone', 'Freetown', 'Africa'],
+	['so', 'Somalia', 'Mogadishu', 'Africa'],
+	['za', 'South Africa', 'Pretoria', 'Africa'],
+	['ss', 'South Sudan', 'Juba', 'Africa'],
+	['sd', 'Sudan', 'Khartoum', 'Africa'],
+	['tz', 'Tanzania', 'Dodoma', 'Africa'],
+	['tg', 'Togo', 'Lomé', 'Africa'],
+	['tn', 'Tunisia', 'Tunis', 'Africa'],
+	['ug', 'Uganda', 'Kampala', 'Africa'],
+	['zm', 'Zambia', 'Lusaka', 'Africa'],
+	['zw', 'Zimbabwe', 'Harare', 'Africa'],
+
+	// ── Asia ──────────────────────────────────────────────────────────────
+	['af', 'Afghanistan', 'Kabul', 'Asia'],
+	['am', 'Armenia', 'Yerevan', 'Asia'],
+	['az', 'Azerbaijan', 'Baku', 'Asia'],
+	['bh', 'Bahrain', 'Manama', 'Asia'],
+	['bd', 'Bangladesh', 'Dhaka', 'Asia'],
+	['bt', 'Bhutan', 'Thimphu', 'Asia'],
+	['bn', 'Brunei', 'Bandar Seri Begawan', 'Asia'],
+	['kh', 'Cambodia', 'Phnom Penh', 'Asia'],
 	['cn', 'China', 'Beijing', 'Asia'],
+	['ge', 'Georgia', 'Tbilisi', 'Asia'],
 	['in', 'India', 'New Delhi', 'Asia'],
-	['kr', 'South Korea', 'Seoul', 'Asia'],
-	['th', 'Thailand', 'Bangkok', 'Asia'],
+	['id', 'Indonesia', 'Jakarta', 'Asia'],
+	['ir', 'Iran', 'Tehran', 'Asia'],
+	['iq', 'Iraq', 'Baghdad', 'Asia'],
+	['il', 'Israel', 'Jerusalem', 'Asia'],
+	['jp', 'Japan', 'Tokyo', 'Asia'],
+	['jo', 'Jordan', 'Amman', 'Asia'],
+	['kz', 'Kazakhstan', 'Astana', 'Asia'],
+	['kw', 'Kuwait', 'Kuwait City', 'Asia'],
+	['kg', 'Kyrgyzstan', 'Bishkek', 'Asia'],
+	['la', 'Laos', 'Vientiane', 'Asia'],
+	['lb', 'Lebanon', 'Beirut', 'Asia'],
+	['my', 'Malaysia', 'Kuala Lumpur', 'Asia'],
+	['mv', 'Maldives', 'Malé', 'Asia'],
+	['mn', 'Mongolia', 'Ulaanbaatar', 'Asia'],
+	['mm', 'Myanmar', 'Naypyidaw', 'Asia'],
+	['np', 'Nepal', 'Kathmandu', 'Asia'],
+	['kp', 'North Korea', 'Pyongyang', 'Asia'],
+	['om', 'Oman', 'Muscat', 'Asia'],
+	['pk', 'Pakistan', 'Islamabad', 'Asia'],
+	['ph', 'Philippines', 'Manila', 'Asia'],
+	['qa', 'Qatar', 'Doha', 'Asia'],
 	['sa', 'Saudi Arabia', 'Riyadh', 'Asia'],
+	['sg', 'Singapore', 'Singapore', 'Asia'],
+	['kr', 'South Korea', 'Seoul', 'Asia'],
+	['lk', 'Sri Lanka', 'Sri Jayawardenepura Kotte', 'Asia'],
+	['sy', 'Syria', 'Damascus', 'Asia'],
+	['tj', 'Tajikistan', 'Dushanbe', 'Asia'],
+	['th', 'Thailand', 'Bangkok', 'Asia'],
+	['tl', 'Timor-Leste', 'Dili', 'Asia'],
+	['tr', 'Turkey', 'Ankara', 'Asia'],
+	['tm', 'Turkmenistan', 'Ashgabat', 'Asia'],
+	['ae', 'United Arab Emirates', 'Abu Dhabi', 'Asia'],
+	['uz', 'Uzbekistan', 'Tashkent', 'Asia'],
+	['vn', 'Vietnam', 'Hanoi', 'Asia'],
+	['ye', 'Yemen', 'Sana\'a', 'Asia'],
+
+	// ── Europe ────────────────────────────────────────────────────────────
+	['al', 'Albania', 'Tirana', 'Europe'],
+	['ad', 'Andorra', 'Andorra la Vella', 'Europe'],
+	['at', 'Austria', 'Vienna', 'Europe'],
+	['by', 'Belarus', 'Minsk', 'Europe'],
+	['be', 'Belgium', 'Brussels', 'Europe'],
+	['ba', 'Bosnia and Herzegovina', 'Sarajevo', 'Europe'],
+	['bg', 'Bulgaria', 'Sofia', 'Europe'],
+	['hr', 'Croatia', 'Zagreb', 'Europe'],
+	['cy', 'Cyprus', 'Nicosia', 'Europe'],
+	['cz', 'Czechia', 'Prague', 'Europe'],
+	['dk', 'Denmark', 'Copenhagen', 'Europe'],
+	['ee', 'Estonia', 'Tallinn', 'Europe'],
+	['fi', 'Finland', 'Helsinki', 'Europe'],
 	['fr', 'France', 'Paris', 'Europe'],
 	['de', 'Germany', 'Berlin', 'Europe'],
+	['gr', 'Greece', 'Athens', 'Europe'],
+	['hu', 'Hungary', 'Budapest', 'Europe'],
+	['is', 'Iceland', 'Reykjavík', 'Europe'],
+	['ie', 'Ireland', 'Dublin', 'Europe'],
 	['it', 'Italy', 'Rome', 'Europe'],
-	['gb', 'United Kingdom', 'London', 'Europe'],
+	['lv', 'Latvia', 'Riga', 'Europe'],
+	['li', 'Liechtenstein', 'Vaduz', 'Europe'],
+	['lt', 'Lithuania', 'Vilnius', 'Europe'],
+	['lu', 'Luxembourg', 'Luxembourg', 'Europe'],
+	['mt', 'Malta', 'Valletta', 'Europe'],
+	['md', 'Moldova', 'Chișinău', 'Europe'],
+	['mc', 'Monaco', 'Monaco', 'Europe'],
+	['me', 'Montenegro', 'Podgorica', 'Europe'],
+	['nl', 'Netherlands', 'Amsterdam', 'Europe'],
+	['mk', 'North Macedonia', 'Skopje', 'Europe'],
+	['no', 'Norway', 'Oslo', 'Europe'],
+	['pl', 'Poland', 'Warsaw', 'Europe'],
+	['pt', 'Portugal', 'Lisbon', 'Europe'],
+	['ro', 'Romania', 'Bucharest', 'Europe'],
+	['ru', 'Russia', 'Moscow', 'Europe'],
+	['sm', 'San Marino', 'San Marino', 'Europe'],
+	['rs', 'Serbia', 'Belgrade', 'Europe'],
+	['sk', 'Slovakia', 'Bratislava', 'Europe'],
+	['si', 'Slovenia', 'Ljubljana', 'Europe'],
 	['es', 'Spain', 'Madrid', 'Europe'],
 	['se', 'Sweden', 'Stockholm', 'Europe'],
-	['gr', 'Greece', 'Athens', 'Europe'],
-	['us', 'United States', 'Washington, D.C.', 'North America'],
+	['ch', 'Switzerland', 'Bern', 'Europe'],
+	['ua', 'Ukraine', 'Kyiv', 'Europe'],
+	['gb', 'United Kingdom', 'London', 'Europe'],
+	['va', 'Vatican City', 'Vatican City', 'Europe'],
+
+	// ── North America ─────────────────────────────────────────────────────
+	['ag', 'Antigua and Barbuda', 'Saint John\'s', 'North America'],
+	['bs', 'Bahamas', 'Nassau', 'North America'],
+	['bb', 'Barbados', 'Bridgetown', 'North America'],
+	['bz', 'Belize', 'Belmopan', 'North America'],
 	['ca', 'Canada', 'Ottawa', 'North America'],
+	['cr', 'Costa Rica', 'San José', 'North America'],
+	['cu', 'Cuba', 'Havana', 'North America'],
+	['dm', 'Dominica', 'Roseau', 'North America'],
+	['do', 'Dominican Republic', 'Santo Domingo', 'North America'],
+	['sv', 'El Salvador', 'San Salvador', 'North America'],
+	['gd', 'Grenada', 'St. George\'s', 'North America'],
+	['gt', 'Guatemala', 'Guatemala City', 'North America'],
+	['ht', 'Haiti', 'Port-au-Prince', 'North America'],
+	['hn', 'Honduras', 'Tegucigalpa', 'North America'],
+	['jm', 'Jamaica', 'Kingston', 'North America'],
 	['mx', 'Mexico', 'Mexico City', 'North America'],
-	['br', 'Brazil', 'Brasília', 'South America'],
+	['ni', 'Nicaragua', 'Managua', 'North America'],
+	['pa', 'Panama', 'Panama City', 'North America'],
+	['kn', 'Saint Kitts and Nevis', 'Basseterre', 'North America'],
+	['lc', 'Saint Lucia', 'Castries', 'North America'],
+	['vc', 'Saint Vincent and the Grenadines', 'Kingstown', 'North America'],
+	['tt', 'Trinidad and Tobago', 'Port of Spain', 'North America'],
+	['us', 'United States', 'Washington, D.C.', 'North America'],
+
+	// ── South America ─────────────────────────────────────────────────────
 	['ar', 'Argentina', 'Buenos Aires', 'South America'],
+	['bo', 'Bolivia', 'Sucre', 'South America'],
+	['br', 'Brazil', 'Brasília', 'South America'],
+	['cl', 'Chile', 'Santiago', 'South America'],
+	['co', 'Colombia', 'Bogotá', 'South America'],
+	['ec', 'Ecuador', 'Quito', 'South America'],
+	['gy', 'Guyana', 'Georgetown', 'South America'],
+	['py', 'Paraguay', 'Asunción', 'South America'],
 	['pe', 'Peru', 'Lima', 'South America'],
+	['sr', 'Suriname', 'Paramaribo', 'South America'],
+	['uy', 'Uruguay', 'Montevideo', 'South America'],
+	['ve', 'Venezuela', 'Caracas', 'South America'],
+
+	// ── Oceania ───────────────────────────────────────────────────────────
 	['au', 'Australia', 'Canberra', 'Oceania'],
-	['nz', 'New Zealand', 'Wellington', 'Oceania']
+	['fj', 'Fiji', 'Suva', 'Oceania'],
+	['ki', 'Kiribati', 'South Tarawa', 'Oceania'],
+	['mh', 'Marshall Islands', 'Majuro', 'Oceania'],
+	['fm', 'Micronesia', 'Palikir', 'Oceania'],
+	['nr', 'Nauru', 'Yaren', 'Oceania'],
+	['nz', 'New Zealand', 'Wellington', 'Oceania'],
+	['pw', 'Palau', 'Ngerulmud', 'Oceania'],
+	['pg', 'Papua New Guinea', 'Port Moresby', 'Oceania'],
+	['ws', 'Samoa', 'Apia', 'Oceania'],
+	['sb', 'Solomon Islands', 'Honiara', 'Oceania'],
+	['to', 'Tonga', 'Nuku\'alofa', 'Oceania'],
+	['tv', 'Tuvalu', 'Funafuti', 'Oceania'],
+	['vu', 'Vanuatu', 'Port Vila', 'Oceania']
 ];
 
 export async function buildFlags() {
-	const features = C.map(([code, name, capital, continent]) => ({
+	// The roster is authored grouped by continent (readable source), but at ~200
+	// entries an unsorted feed makes the explore sidebar and gallery unscannable,
+	// so emit alphabetically — neither view sorts for a category with no `rank`.
+	const collator = new Intl.Collator('en');
+	const rows = [...C].sort((a, b) => collator.compare(a[1], b[1]));
+
+	const seen = new Set();
+	for (const [code, name] of rows) {
+		if (seen.has(code)) throw new Error(`duplicate ISO code '${code}' (${name})`);
+		seen.add(code);
+	}
+
+	const features = rows.map(([code, name, capital, continent]) => ({
 		type: 'Feature',
 		properties: {
 			id: code,
@@ -42,7 +243,7 @@ export async function buildFlags() {
 		},
 		geometry: null
 	}));
-	console.log(`  ✓ ${C.length} flags`);
+	console.log(`  ✓ ${rows.length} flags`);
 	return {
 		type: 'FeatureCollection',
 		metadata: { title: 'Country Flags', generated: new Date().toISOString(), imageSource: 'flagcdn.com' },
